@@ -4,7 +4,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 # 1
-df = None
+df = pd.read_csv("medical_examination.csv")
+print(df.head())
 
 # 2
 df['overweight'] = None
