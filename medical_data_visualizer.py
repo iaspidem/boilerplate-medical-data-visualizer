@@ -8,8 +8,10 @@ df = pd.read_csv("medical_examination.csv")
 print(df.head())
 
 # 2
-df['overweight'] = (df['weight'] / (df['height'] / 100)**2).apply(lambda x: 1 if x > 25 else 0)
-print(df['overweight'].head())
+#df['overweight'] = (df['weight'] / (df['height'] / 100)**2).apply(lambda x: 1 if x > 25 else 0)
+df['overweight'] = (df['weight'] / (df['height'] / 100)**2)
+print(df['overweight'].head(10))
+print(df['overweight'].apply(lambda x: 1 if x > 25 else 0).head(10))
 
 # 3
 
