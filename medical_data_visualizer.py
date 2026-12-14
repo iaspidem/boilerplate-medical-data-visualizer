@@ -8,13 +8,16 @@ df = pd.read_csv("medical_examination.csv")
 print(df.head())
 
 # 2
-#df['overweight'] = (df['weight'] / (df['height'] / 100)**2).apply(lambda x: 1 if x > 25 else 0)
-df['overweight'] = (df['weight'] / (df['height'] / 100)**2)
-print(df['overweight'].head(10))
-print(df['overweight'].apply(lambda x: 1 if x > 25 else 0).head(10))
+df['overweight'] = (df['weight'] / (df['height'] / 100)**2).apply(lambda x: 1 if x > 25 else 0)
+print(df['overweight'].value_counts())
 
 # 3
-
+print(df['cholesterol'].value_counts())
+df['cholesterol'] = df['cholesterol'].apply(lambda x: 1 if x > 1 else 0)
+print(df['cholesterol'].value_counts())
+print(df['gluc'].value_counts())
+df['gluc'] = df['gluc'].apply(lambda x: 1 if x > 1 else 0)
+print(df['gluc'].value_counts())
 
 # 4
 def draw_cat_plot():
