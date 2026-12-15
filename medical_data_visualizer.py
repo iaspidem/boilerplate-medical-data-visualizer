@@ -31,17 +31,24 @@ def draw_cat_plot():
     print(df_cat)
     print(df_cat.shape)
     df_cat = df_cat.reset_index()
+    df_cat = df_cat.rename(columns={'count':'total'})
     print(df_cat.shape)
     #df_cat = df_cat.sort_values(by=['cardio', 'variable', 'value'], ascending=True)
     print(df_cat)
     
 
     # 7
-
-
+    g = sns.catplot(x='variable', 
+                    y='total', 
+                    hue='value', 
+                    data=df_cat, 
+                    col='cardio',
+                    kind='bar')
+    #g = sns.FacetGrid(df_cat, col='cardio', hue='value')
+    #g.map(sns.catplot, 'variable', 'count')
 
     # 8
-    fig = None
+    fig = g
 
 
     # 9
