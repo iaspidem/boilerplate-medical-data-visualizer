@@ -9,24 +9,25 @@ print(df.head())
 
 # 2
 df['overweight'] = (df['weight'] / (df['height'] / 100)**2).apply(lambda x: 1 if x > 25 else 0)
-print(df['overweight'].value_counts())
+#print(df['overweight'].value_counts())
 
 # 3
-print(df['cholesterol'].value_counts())
+#print(df['cholesterol'].value_counts())
 df['cholesterol'] = df['cholesterol'].apply(lambda x: 1 if x > 1 else 0)
-print(df['cholesterol'].value_counts())
-print(df['gluc'].value_counts())
+#print(df['cholesterol'].value_counts())
+#print(df['gluc'].value_counts())
 df['gluc'] = df['gluc'].apply(lambda x: 1 if x > 1 else 0)
-print(df['gluc'].value_counts())
+#print(df['gluc'].value_counts())
 
 # 4
 def draw_cat_plot():
     # 5
-    df_cat = None
-
+    df_cat = df.melt(id_vars='cardio', value_vars=['cholesterol', 'gluc', 'smoke', 'alco', 'active', 'overweight'])
+    #print(df_cat.head())
 
     # 6
-    df_cat = None
+    df_cat = df_cat.groupby(by=['cardio', 'variable'])['value'].value_counts()
+    print(df_cat)
     
 
     # 7
