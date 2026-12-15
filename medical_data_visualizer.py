@@ -27,14 +27,12 @@ def draw_cat_plot():
 
     # 6
     df_cat = df_cat.groupby(by=['cardio', 'variable'])['value'].value_counts(sort=False)
-    print(df_cat.dtype)
-    print(df_cat.index)
     df_cat = df_cat.sort_index()
-    #df_cat = pd.DataFrame(df_cat)
-    #print(df_cat.index)
-    #df_cat = df_cat.reset_index()
+    print(df_cat)
     print(df_cat.shape)
-    #df_cat = df_cat.sort_values(by=['cardio', 'variable', 'value'])
+    df_cat = df_cat.reset_index()
+    print(df_cat.shape)
+    #df_cat = df_cat.sort_values(by=['cardio', 'variable', 'value'], ascending=True)
     print(df_cat)
     
 
