@@ -68,7 +68,8 @@ def draw_heat_map():
     print(df_heat.head())
 
     # 12
-    corr = None
+    corr = df_heat.corr()
+    print(corr)
 
     # 13
     mask = None
