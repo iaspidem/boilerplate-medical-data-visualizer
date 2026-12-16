@@ -78,10 +78,10 @@ def draw_heat_map():
 
 
     # 14
-    fig, ax = None
+    fig, ax = plt.subplots(figsize=(11, 9))
 
     # 15
-
+    
 
 
     # 16
