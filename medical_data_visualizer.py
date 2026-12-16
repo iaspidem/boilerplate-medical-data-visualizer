@@ -5,7 +5,7 @@ import numpy as np
 
 # 1
 df = pd.read_csv("medical_examination.csv")
-print(df.head())
+#print(df.head())
 
 # 2
 df['overweight'] = (df['weight'] / (df['height'] / 100)**2).apply(lambda x: 1 if x > 25 else 0)
@@ -47,7 +47,7 @@ def draw_cat_plot():
 
 
     # 8
-    fig = g
+    fig = g.figure
 
 
     # 9
@@ -58,22 +58,22 @@ def draw_cat_plot():
 # 10
 def draw_heat_map():
     # 11
-    print(len(df))
+    #print(len(df))
     df_heat = df.loc[(df['ap_lo'] <= df['ap_hi']) &
                      (df['height'] >= df['height'].quantile(0.025)) &
                      (df['height'] <= df['height'].quantile(0.975)) &
                      (df['weight'] >= df['weight'].quantile(0.025)) &
                     (df['weight'] <= df['weight'].quantile(0.975))]
-    print(len(df_heat))
-    print(df_heat.head())
+    #print(len(df_heat))
+    #print(df_heat.head())
 
     # 12
     corr = df_heat.corr()
-    print(corr)
+    #print(corr)
 
     # 13
     mask = np.triu(np.ones_like(corr, dtype=bool))
-    print(mask)
+    #print(mask)
 
 
 
@@ -81,7 +81,11 @@ def draw_heat_map():
     fig, ax = plt.subplots(figsize=(11, 9))
 
     # 15
-    
+    sns.heatmap(corr, 
+                mask=mask, 
+                annot=True, 
+                fmt='.1f',
+                linewidths=0.5)
 
 
     # 16
