@@ -72,7 +72,8 @@ def draw_heat_map():
     print(corr)
 
     # 13
-    mask = None
+    mask = np.triu(np.ones_like(corr, dtype=bool))
+    print(mask)
 
 
 
