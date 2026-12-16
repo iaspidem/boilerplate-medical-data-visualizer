@@ -76,7 +76,6 @@ def draw_heat_map():
     #print(mask)
 
 
-
     # 14
     fig, ax = plt.subplots(figsize=(11, 9))
 
@@ -85,6 +84,8 @@ def draw_heat_map():
                 mask=mask, 
                 annot=True, 
                 fmt='.1f',
+                vmin=0.08,
+                vmax=0.24,
                 linewidths=0.5)
 
 
