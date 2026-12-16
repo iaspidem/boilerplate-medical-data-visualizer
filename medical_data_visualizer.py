@@ -28,12 +28,12 @@ def draw_cat_plot():
     # 6
     df_cat = df_cat.groupby(by=['cardio', 'variable'])['value'].value_counts(sort=False)
     df_cat = df_cat.sort_index()
-    print(df_cat)
-    print(df_cat.shape)
+    #print(df_cat)
+    #print(df_cat.shape)
     df_cat = df_cat.reset_index()
     df_cat = df_cat.rename(columns={'count':'total'})
-    print(df_cat.shape)
-    print(df_cat)
+    #print(df_cat.shape)
+    #print(df_cat)
     
 
     # 7
@@ -58,7 +58,14 @@ def draw_cat_plot():
 # 10
 def draw_heat_map():
     # 11
-    df_heat = None
+    print(len(df))
+    df_heat = df.loc[(df['ap_lo'] <= df['ap_hi']) &
+                     (df['height'] >= df['height'].quantile(0.025)) &
+                     (df['height'] <= df['height'].quantile(0.975)) &
+                     (df['weight'] >= df['weight'].quantile(0.025)) &
+                    (df['weight'] <= df['weight'].quantile(0.975))]
+    print(len(df_heat))
+    print(df_heat.head())
 
     # 12
     corr = None
